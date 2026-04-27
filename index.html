@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FECAMDS Birthday Registration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a84c;
+      --deep: #1a1a2e;
+      --card: #16213e;
+      --accent: #e94560;
+      --light: #f5f0e8;
+      --radius: 16px;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--deep);
+      background-image: radial-gradient(ellipse at 20% 50%, #16213e 0%, #1a1a2e 60%, #0f3460 100%);
+      font-family: 'Lato', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: var(--radius);
+      padding: 48px 40px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 8px 48px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,168,76,0.1);
+      animation: fadeUp 0.7s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .logo-icon {
+      font-size: 48px;
+      display: block;
+      margin-bottom: 8px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .logo h1 {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 26px;
+      letter-spacing: 1px;
+    }
+
+    .logo p {
+      color: rgba(245,240,232,0.5);
+      font-size: 13px;
+      margin-top: 4px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 24px 0;
+      opacity: 0.4;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    input[type="date"] {
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 10px;
+      color: var(--light);
+      font-family: 'Lato', sans-serif;
+      font-size: 15px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="date"]:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.7) sepia(1) saturate(2) hue-rotate(10deg);
+      cursor: pointer;
+    }
+
+    .upload-area {
+      border: 2px dashed rgba(201,168,76,0.3);
+      border-radius: 10px;
+      padding: 28px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.3s, background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .upload-area:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.05);
+    }
+
+    .upload-area input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .upload-icon { font-size: 32px; display: block; margin-bottom: 8px; }
+
+    .upload-area p {
+      color: rgba(245,240,232,0.5);
+      font-size: 13px;
+    }
+
+    .upload-area .file-name {
+      color: var(--gold);
+      font-size: 13px;
+      margin-top: 6px;
+      font-weight: 700;
+    }
+
+    #preview {
+      display: none;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 12px auto 0;
+      border: 2px solid var(--gold);
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--gold), #e8c76a);
+      color: var(--deep);
+      border: none;
+      border-radius: 10px;
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+      margin-top: 8px;
+    }
+
+    button[type="submit"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201,168,76,0.3);
+    }
+
+    button[type="submit"]:active { transform: translateY(0); }
+    button[type="submit"]:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .status {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      text-align: center;
+      display: none;
+    }
+
+    .status.success {
+      background: rgba(46,213,115,0.15);
+      border: 1px solid rgba(46,213,115,0.3);
+      color: #2ed573;
+      display: block;
+    }
+
+    .status.error {
+      background: rgba(233,69,96,0.15);
+      border: 1px solid rgba(233,69,96,0.3);
+      color: var(--accent);
+      display: block;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: rgba(245,240,232,0.4);
+      font-size: 12px;
+      margin-top: 24px;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">
+      <span class="logo-icon">🎂</span>
+      <h1>FECAMDS</h1>
+      <p>Birthday Registration</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <form id="birthdayForm">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Enter your full name" required />
+      </div>
+
+      <div class="form-group">
+        <label>Birthday</label>
+        <input type="date" id="birthday" required />
+      </div>
+
+      <div class="form-group">
+        <label>Your Photo</label>
+        <div class="upload-area">
+          <input type="file" id="photo" accept="image/*" required />
+          <span class="upload-icon">📸</span>
+          <p>Click to upload your photo</p>
+          <p class="file-name" id="fileName"></p>
+          <img id="preview" alt="Preview" />
+        </div>
+      </div>
+
+      <button type="submit" id="submitBtn">Register My Birthday 🎉</button>
+      <div class="status" id="status"></div>
+    </form>
+
+    <p class="footer-note">Jesus loves you and FECAMDS cares ❤️</p>
+  </div>
+
+  <script>
+    const CLOUDINARY_CLOUD_NAME = 'YOUR_CLOUD_NAME';
+    const CLOUDINARY_UPLOAD_PRESET = 'YOUR_UPLOAD_PRESET';
+
+    document.getElementById('photo').addEventListener('change', function () {
+      const file = this.files[0];
+      if (file) {
+        document.getElementById('fileName').textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = e => {
+          const preview = document.getElementById('preview');
+          preview.src = e.target.result;
+          preview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    document.getElementById('birthdayForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const birthday = document.getElementById('birthday').value;
+      const photoFile = document.getElementById('photo').files[0];
+      const btn = document.getElementById('submitBtn');
+      const status = document.getElementById('status');
+
+      btn.disabled = true;
+      btn.textContent = 'Uploading... please wait';
+      status.className = 'status';
+      status.style.display = 'none';
+
+      try {
+        // Step 1: Upload photo to Cloudinary
+        const formData = new FormData();
+        formData.append('file', photoFile);
+        formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+
+        const cloudRes = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+          method: 'POST',
+          body: formData
+        });
+
+        const cloudData = await cloudRes.json();
+        const photoUrl = cloudData.secure_url;
+
+        // Step 2: Submit data to Netlify Forms
+        const payload = new URLSearchParams();
+        payload.append('form-name', 'birthday-form');
+        payload.append('name', name);
+        payload.append('birthday', birthday);
+        payload.append('photo_url', photoUrl);
+
+        await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: payload.toString()
+        });
+
+        status.className = 'status success';
+        status.textContent = '🎉 Registered! FECAMDS will celebrate you on your birthday!';
+        document.getElementById('birthdayForm').reset();
+        document.getElementById('preview').style.display = 'none';
+        document.getElementById('fileName').textContent = '';
+
+      } catch (err) {
+        status.className = 'status error';
+        status.textContent = '❌ Something went wrong. Please try again.';
+      }
+
+      btn.disabled = false;
+      btn.textContent = 'Register My Birthday 🎉';
+    });
+  </script>
+
+  <!-- Hidden Netlify form for detection -->
+  <form name="birthday-form" netlify hidden>
+    <input type="text" name="name" />
+    <input type="text" name="birthday" />
+    <input type="text" name="photo_url" />
+  </form>
+</body>
+</html>
